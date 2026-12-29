@@ -1,5 +1,7 @@
 # SliceBill
 
+**Live Production:** [https://slicebill.netlify.app](https://slicebill.netlify.app)
+
 **SliceBill** is a minimalist, client-side split bill web application built with React, TypeScript, Vite, and Tailwind CSS. No account, login, or backend database is required—session data stays temporarily in the browser while the tab is open (surviving page refreshes) and automatically clears when the tab is closed.
 
 ---
