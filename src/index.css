@@ -36,6 +36,18 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Prevent iOS Safari auto-zoom when focusing inputs/selects under 16px on mobile */
+@media (max-width: 767px) {
+  input.text-xs,
+  input.text-sm,
+  select.text-xs,
+  select.text-sm,
+  textarea.text-xs,
+  textarea.text-sm {
+    font-size: 16px;
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
