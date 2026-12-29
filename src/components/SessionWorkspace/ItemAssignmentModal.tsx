@@ -83,13 +83,13 @@ export function ItemAssignmentModal({
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-50 flex items-end justify-center bg-slate-900/35 p-0 backdrop-blur-xs sm:items-center sm:p-4 ${
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-xs ${
         closing ? "animate-backdrop-out" : "animate-backdrop-in"
       }`}
       onClick={handleClose}
     >
       <div
-        className={`w-full max-w-md rounded-t-[32px] bg-white p-6 shadow-2xl sm:rounded-[32px] ${
+        className={`max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-[28px] bg-white p-5 shadow-2xl sm:rounded-[32px] sm:p-6 ${
           closing ? "animate-modal-out" : "animate-modal-in"
         }`}
         onClick={(e) => e.stopPropagation()}

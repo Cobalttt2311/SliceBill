@@ -527,11 +527,11 @@ export function SessionWorkspacePage({
       {/* Edit Session Meta Modal */}
       {metaModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/35 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-xs"
           onClick={() => setMetaModalOpen(false)}
         >
           <div
-            className="animate-fade-in w-full max-w-md rounded-t-[32px] bg-white p-6 shadow-2xl sm:rounded-[32px]"
+            className="animate-fade-in max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-[28px] bg-white p-5 shadow-2xl sm:rounded-[32px] sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">
@@ -622,11 +622,11 @@ export function SessionWorkspacePage({
       {/* Participant Rename / Delete Modal */}
       {selectedPerson && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/35 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-xs"
           onClick={() => setSelectedPersonId(null)}
         >
           <div
-            className="animate-fade-in w-full max-w-sm rounded-t-[32px] bg-white p-6 shadow-2xl sm:rounded-[32px]"
+            className="animate-fade-in max-h-[88dvh] w-full max-w-sm overflow-y-auto rounded-[28px] bg-white p-5 shadow-2xl sm:rounded-[32px] sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3">
