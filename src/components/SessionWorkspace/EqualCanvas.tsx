@@ -54,7 +54,7 @@ export function EqualCanvas({ session }: EqualCanvasProps) {
         {session.participants.length === 0 ? (
           <p className="py-6 text-center text-xs text-[#64748B]">{t.addFriendsFirstEqual}</p>
         ) : (
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {session.participants.map((p) => {
               const theme = getParticipantTheme(p.colorIndex);
               const active = p.isActiveInEqual;
@@ -64,13 +64,13 @@ export function EqualCanvas({ session }: EqualCanvasProps) {
                   key={p.id}
                   type="button"
                   onClick={() => toggleParticipantEqualActive(p.id)}
-                  className={`flex items-center justify-between rounded-2xl border-2 p-3 text-left transition ${
+                  className={`flex items-center justify-between gap-2.5 rounded-2xl border-2 p-3 text-left transition ${
                     active
                       ? `${theme.bg} ${theme.border}`
                       : "border-transparent bg-[#F6F8FB] opacity-60 hover:opacity-100"
                   }`}
                 >
-                  <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="flex min-w-0 flex-1 items-center gap-2.5">
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${
                         active ? theme.avatarBg : "bg-[#CBD5E1]"
@@ -78,11 +78,11 @@ export function EqualCanvas({ session }: EqualCanvasProps) {
                     >
                       {getInitials(p.name)}
                     </span>
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <p className="truncate font-display text-xs font-bold text-[#1E293B]">
                         {p.name}
                       </p>
-                      <p className="tabular-nums text-[11px] font-semibold text-[#475569]">
+                      <p className="tabular-nums truncate text-[11px] font-semibold text-[#475569]">
                         {active ? formatCurrency(perPerson, currency) : t.notJoining}
                       </p>
                     </div>
