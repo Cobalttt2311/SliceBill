@@ -72,7 +72,6 @@ export function SessionWorkspacePage({
   const [selectedPersonId, setSelectedPersonId] = useState<string | null>(null);
   const [renameInput, setRenameInput] = useState("");
 
-  // Compact Taxes & Discounts drawer
   const [showTaxes, setShowTaxes] = useState(false);
   const [adjLabel, setAdjLabel] = useState("");
   const [adjDirection, setAdjDirection] = useState<AdjustmentDirection>("charge");
@@ -126,7 +125,6 @@ export function SessionWorkspacePage({
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F7FAFE] text-[#1E293B]">
-      {/* Minimalist Top Bar */}
       <header className="sticky top-0 z-20 bg-[#F7FAFE]/90 backdrop-blur-md">
         <div className="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 sm:h-20 sm:px-6">
           <div className="flex items-center justify-start">
@@ -166,9 +164,7 @@ export function SessionWorkspacePage({
       {/* Main Content */}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-2 sm:px-6 lg:pb-12">
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-          {/* Left Focused Canvas (7 cols) */}
           <div className="space-y-5 lg:col-span-7">
-            {/* Participant Cards */}
             <section>
               <div className="mb-2.5 flex items-center gap-2 px-1">
                 <span className="font-display text-sm font-bold text-[#1E293B]">
@@ -300,7 +296,6 @@ export function SessionWorkspacePage({
                   );
                 })}
 
-                {/* Card Add Participant */}
                 {addingPerson ? (
                   <form
                     onSubmit={handleAddPerson}
@@ -347,7 +342,6 @@ export function SessionWorkspacePage({
               </div>
             </section>
 
-            {/* Clean Pill Mode Switcher */}
             <div
               className="grid grid-cols-3 rounded-full bg-[#EAF1F8] p-1"
               role="tablist"
@@ -374,12 +368,10 @@ export function SessionWorkspacePage({
               })}
             </div>
 
-            {/* Active Split Canvas */}
             {session.splitMode === "equal" && <EqualCanvas session={session} />}
             {session.splitMode === "itemized" && <ItemizedCanvas session={session} />}
             {session.splitMode === "custom" && <CustomCanvas session={session} />}
 
-            {/* Compact Pajak & Diskon Section (uses taxes.webp) */}
             <section className="overflow-hidden rounded-[28px] bg-white shadow-[0_4px_20px_rgba(74,144,217,0.05)]">
               <button
                 type="button"
@@ -513,7 +505,6 @@ export function SessionWorkspacePage({
             <ExtraOptionsCards session={session} />
           </div>
 
-          {/* Right Receipt Summary (5 cols) */}
           <div className="lg:col-span-5">
             <ReceiptSummaryPanel
               session={session}
@@ -524,7 +515,6 @@ export function SessionWorkspacePage({
         </div>
       </main>
 
-      {/* Edit Session Meta Modal */}
       {metaModalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-xs"
@@ -619,7 +609,6 @@ export function SessionWorkspacePage({
         </div>
       )}
 
-      {/* Participant Rename / Delete Modal */}
       {selectedPerson && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-xs"

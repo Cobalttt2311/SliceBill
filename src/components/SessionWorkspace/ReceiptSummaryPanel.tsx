@@ -60,7 +60,6 @@ export function ReceiptSummaryPanel({
 
   const content = (
     <div className="space-y-3.5">
-      {/* Rich Category + Session Info Card above Total Tagihan */}
       <button
         type="button"
         onClick={onEditMeta}
@@ -104,9 +103,7 @@ export function ReceiptSummaryPanel({
         </span>
       </button>
 
-      {/* Receipt Card */}
       <div className="overflow-hidden rounded-[28px] bg-white shadow-[0_8px_28px_rgba(74,144,217,0.08)]">
-        {/* Soft Sky Ticket Header */}
         <div className="bg-gradient-to-br from-[#5B9EE1] via-[#74B3F0] to-[#98CBF8] p-5 text-white">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-white/85">{t.totalBill}</span>
@@ -134,9 +131,7 @@ export function ReceiptSummaryPanel({
           )}
         </div>
 
-        {/* Receipt Perforation Divider */}
         <div className="receipt-divider px-5 py-4">
-          {/* Validation Warnings */}
           {calculation.issues.length > 0 && (
             <div className="mb-3 space-y-1.5">
               {calculation.issues.map((issue, idx) => (
@@ -155,7 +150,6 @@ export function ReceiptSummaryPanel({
             </div>
           )}
 
-          {/* Mismatch note if multiple payers paid != total bill */}
           {payerCount > 0 &&
             calculation.sumRoundedShares > 0 &&
             Math.abs(paidDiff) > 1 && (
@@ -178,7 +172,6 @@ export function ReceiptSummaryPanel({
               </div>
             )}
 
-          {/* All Paid Badge */}
           {allPaid && (
             <div className="mb-3 flex items-center gap-2.5 rounded-2xl bg-[#EFFAF3] px-3 py-2.5">
               <img
@@ -195,7 +188,6 @@ export function ReceiptSummaryPanel({
             </div>
           )}
 
-          {/* Multi-Payer Transfer List */}
           {calculation.settlements.length > 0 && (
             <div className="mb-4 rounded-2xl bg-[#F4F8FC] p-3">
               <p className="mb-2 text-[11px] font-bold text-[#335C85]">
@@ -221,7 +213,6 @@ export function ReceiptSummaryPanel({
             </div>
           )}
 
-          {/* Per-Participant Clean Rows (Receipt Card stays clean without checkbox) */}
           {calculation.breakdowns.length === 0 ? (
             <p className="py-6 text-center text-xs text-[#94A3B8]">
               {t.addFriendsForBreakdown}
@@ -330,7 +321,6 @@ export function ReceiptSummaryPanel({
             </div>
           )}
 
-          {/* Payment Info Preview if filled */}
           {(session.paymentInfo.bankName.trim() ||
             session.paymentInfo.accountNumber.trim() ||
             session.paymentInfo.accountHolder.trim()) && (
@@ -353,7 +343,6 @@ export function ReceiptSummaryPanel({
             </div>
           )}
 
-          {/* Share & Export Button */}
           {calculation.breakdowns.length > 0 && (
             <button
               type="button"
@@ -370,7 +359,6 @@ export function ReceiptSummaryPanel({
         </div>
       </div>
 
-      {/* Dedicated Status Pembayaran Card (Outside Receipt Card) */}
       {payable.length > 0 && (
         <div className="rounded-[28px] bg-white p-5 shadow-[0_8px_28px_rgba(74,144,217,0.08)]">
           <div className="mb-3 flex items-center justify-between gap-2">
@@ -455,10 +443,8 @@ export function ReceiptSummaryPanel({
 
   return (
     <>
-      {/* Desktop Sticky Summary */}
       <aside className="hidden lg:sticky lg:top-20 lg:block lg:self-start">{content}</aside>
 
-      {/* Mobile Floating Bottom Bar */}
       <div className="fixed inset-x-4 bottom-4 z-30 lg:hidden">
         <button
           type="button"
@@ -480,7 +466,6 @@ export function ReceiptSummaryPanel({
         </button>
       </div>
 
-      {/* Mobile Sheet */}
       {mobileOpen && (
         <div
           className="fixed inset-0 z-50 flex items-end bg-slate-900/40 backdrop-blur-xs lg:hidden"

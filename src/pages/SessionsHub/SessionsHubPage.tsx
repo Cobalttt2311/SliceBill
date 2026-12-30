@@ -41,7 +41,6 @@ export function SessionsHubPage({ onBackToLanding }: SessionsHubPageProps) {
 
   return (
     <div className="animate-fade-in flex min-h-screen flex-col bg-[#F7FAFE] text-[#1E293B]">
-      {/* Top Bar */}
       <header className="sticky top-0 z-20 bg-[#F7FAFE]/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-2 px-4 sm:h-20 sm:px-6">
           <button
@@ -71,7 +70,6 @@ export function SessionsHubPage({ onBackToLanding }: SessionsHubPageProps) {
       </header>
 
       <main className="mx-auto w-full max-w-4xl flex-1 space-y-8 px-4 pb-12 pt-4 sm:px-6">
-        {/* Soft Sky-Blue Hero Card */}
         <section className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#5B9EE1] via-[#75B4F0] to-[#A6D3FA] p-6 text-white shadow-[0_16px_40px_rgba(74,144,217,0.2)] sm:p-8">
           <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-white/15" />
           <div className="pointer-events-none absolute -bottom-12 right-24 h-32 w-32 rounded-full bg-white/10" />
@@ -108,7 +106,6 @@ export function SessionsHubPage({ onBackToLanding }: SessionsHubPageProps) {
           </div>
         </section>
 
-        {/* Friend Groups Strip */}
         {presets.length > 0 && (
           <section className="animate-fade-in">
             <div className="mb-3 flex items-center justify-between">
@@ -153,7 +150,6 @@ export function SessionsHubPage({ onBackToLanding }: SessionsHubPageProps) {
           </section>
         )}
 
-        {/* Sessions List */}
         <section>
           <div className="mb-3.5 flex items-center justify-between">
             <h2 className="font-display text-base font-extrabold text-[#1E293B]">

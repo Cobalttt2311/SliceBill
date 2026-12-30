@@ -38,7 +38,6 @@ export interface CreateSessionInput {
 }
 
 interface BillStore extends WorkspacePersistedState {
-  // Multi-session management
   createSession: (input: CreateSessionInput) => string;
   openSession: (sessionId: string) => void;
   closeActiveSession: () => void;
@@ -46,12 +45,10 @@ interface BillStore extends WorkspacePersistedState {
   clearAllSessions: () => void;
   dismissPrivacyNotice: () => void;
 
-  // Presets (shared across sessions)
   savePreset: (label: string, names: string[]) => void;
   deletePreset: (presetId: string) => void;
   applyPresetToActive: (presetId: string) => void;
 
-  // Active session mutations
   updateMeta: (patch: Partial<SessionMeta>) => void;
   addParticipant: (name: string) => void;
   updateParticipantName: (id: string, name: string) => void;

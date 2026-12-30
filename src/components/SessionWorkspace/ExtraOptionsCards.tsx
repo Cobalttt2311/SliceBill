@@ -40,7 +40,6 @@ export function ExtraOptionsCards({ session }: ExtraOptionsCardsProps) {
 
   return (
     <div className="space-y-4">
-      {/* Treat / Subsidy Card */}
       <section className="overflow-hidden rounded-[28px] bg-white shadow-[0_4px_20px_rgba(74,144,217,0.05)]">
         <button
           type="button"
@@ -203,7 +202,6 @@ export function ExtraOptionsCards({ session }: ExtraOptionsCardsProps) {
         )}
       </section>
 
-      {/* Payment Info Card */}
       <section className="overflow-hidden rounded-[28px] bg-white shadow-[0_4px_20px_rgba(74,144,217,0.05)]">
         <button
           type="button"

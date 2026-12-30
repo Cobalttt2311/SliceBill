@@ -4,7 +4,7 @@ const STORAGE_KEY = "splitsky_workspace_v2";
 const TAB_SENTINEL_KEY = "splitsky_tab_active";
 
 /**
- * FR-31: Client-side persistence using localStorage during active tab (survives F5 refresh),
+ * Client-side persistence using localStorage during active tab (survives F5 refresh),
  * while automatically clearing old data when the browser/tab was closed and reopened
  * (detected via sessionStorage sentinel).
  */

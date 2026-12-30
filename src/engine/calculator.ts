@@ -8,7 +8,7 @@ import type {
 import { distributeByWeights, roundToStep } from "./rounding";
 
 /**
- * Engine kalkulasi split bill murni & deterministik (FR-12 s/d FR-24, FR-26).
+ * Engine kalkulasi split bill murni & deterministik.
  */
 export function calculateBill(state: BillSessionState): CalculationResult {
   const {
@@ -47,9 +47,6 @@ export function calculateBill(state: BillSessionState): CalculationResult {
   let itemsSubtotal = 0;
   let itemAdjustmentsNet = 0;
 
-  // =========================================================================
-  // 1. HITUNG SUBTOTAL DASAR SESUAI MODE (FR-12, FR-13, FR-14, FR-15)
-  // =========================================================================
   if (splitMode === "equal") {
     itemsSubtotal = Math.max(0, equalTotal);
     const active = participants.filter((p) => p.isActiveInEqual);
@@ -93,7 +90,6 @@ export function calculateBill(state: BillSessionState): CalculationResult {
         baseSubtotals[a.participantId] += baseDist[a.participantId] ?? 0;
       }
 
-      // Terapkan penyesuaian tingkat item (FR-20)
       const relatedAdjs = itemAdjustments.filter((a) => a.targetItemId === item.id);
       let lineAdjNet = 0;
       for (const adj of relatedAdjs) {
@@ -101,7 +97,6 @@ export function calculateBill(state: BillSessionState): CalculationResult {
           adj.unit === "percent" ? (lineTotal * adj.value) / 100 : adj.value;
         lineAdjNet += adj.direction === "discount" ? -delta : delta;
       }
-      // Jangan sampai penyesuaian membuat item negatif
       if (lineTotal + lineAdjNet < 0) {
         lineAdjNet = -lineTotal;
       }
@@ -169,7 +164,6 @@ export function calculateBill(state: BillSessionState): CalculationResult {
     }
   }
 
-  // Basis proporsional setelah item-level adjustments
   const effectiveSubtotals: Record<string, number> = {};
   let totalEffectiveSubtotal = 0;
   for (const p of participants) {
@@ -178,10 +172,7 @@ export function calculateBill(state: BillSessionState): CalculationResult {
     totalEffectiveSubtotal += eff;
   }
 
-  // =========================================================================
-  // 2. PENYESUAIAN TINGKAT TAGIHAN (PER BILL) SECARA PROPORSIONAL (FR-18..21)
   // Urutan deterministik: Diskon/Voucher -> Biaya Persentase -> Biaya Tetap
-  // =========================================================================
   const billAdjs = adjustments.filter((a) => a.scope === "bill");
   const billDiscountsList = billAdjs.filter((a) => a.direction === "discount");
   const billPercentCharges = billAdjs.filter((a) => a.direction === "charge" && a.unit === "percent");
@@ -213,9 +204,6 @@ export function calculateBill(state: BillSessionState): CalculationResult {
   const distDiscounts = distributeByWeights(billDiscountsTotal, propWeights);
   const distCharges = distributeByWeights(billChargesTotal, propWeights);
 
-  // =========================================================================
-  // 3. TOTAL SEBELUM SUBSIDI + SUBSIDI DONATUR (FR-17)
-  // =========================================================================
   const preSubsidyByParticipant: Record<string, number> = {};
   let preSubsidyGrandTotal = 0;
   for (const p of participants) {
@@ -256,9 +244,6 @@ export function calculateBill(state: BillSessionState): CalculationResult {
     }
   }
 
-  // =========================================================================
-  // 4. PEMBULATAN & REKONSILIASI SELISIH (FR-22, FR-23, FR-24, FR-26)
-  // =========================================================================
   let exactGrandTotal = 0;
   let sumRoundedShares = 0;
 
@@ -286,7 +271,6 @@ export function calculateBill(state: BillSessionState): CalculationResult {
     return { p, exactTotal, roundedTotal, isWaived, isPayer };
   });
 
-  // Hitung nominal yang sudah dibayarkan masing-masing pembayar
   // Jika pembayar hanya 1 orang, otomatis dia yang membayar seluruh tagihan
   const singleImplicitPayer = activePayerIds.length === 1 ? activePayerIds[0] : null;
 
@@ -324,7 +308,6 @@ export function calculateBill(state: BillSessionState): CalculationResult {
     }
   );
 
-  // Hitung daftar transfer penyelesaian (siapa bayar ke siapa)
   const settlements: SettlementTransfer[] = [];
   const debtors = breakdowns
     .filter((b) => !b.isWaived && b.netBalance < -0.5)

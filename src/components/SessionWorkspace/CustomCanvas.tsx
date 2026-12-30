@@ -32,7 +32,6 @@ export function CustomCanvas({ session }: CustomCanvasProps) {
 
   return (
     <div className="animate-fade-in space-y-4">
-      {/* Compact Target Total + Mode Toggle */}
       <div className="rounded-[28px] bg-white p-5 shadow-[0_4px_20px_rgba(74,144,217,0.05)]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
@@ -84,7 +83,6 @@ export function CustomCanvas({ session }: CustomCanvasProps) {
           </div>
         </div>
 
-        {/* Stacked Proportional Bar */}
         {session.participants.length > 0 && (
           <div className="mt-4 space-y-2">
             <div className="flex h-2.5 w-full gap-1 overflow-hidden rounded-full bg-[#EEF3F8]">
@@ -145,7 +143,6 @@ export function CustomCanvas({ session }: CustomCanvasProps) {
         )}
       </div>
 
-      {/* Participant Sliders */}
       <div className="space-y-2.5">
         {session.participants.map((p) => {
           const theme = getParticipantTheme(p.colorIndex);

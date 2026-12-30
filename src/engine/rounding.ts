@@ -1,7 +1,7 @@
 import type { RoundingStep } from "../types/bill";
 
 /**
- * Membulatkan nominal ke kelipatan terdekat (FR-22).
+ * Membulatkan nominal ke kelipatan terdekat.
  * Jika step === 0 (tanpa pembulatan), dibulatkan ke bilangan bulat terdekat (presisi 1).
  */
 export function roundToStep(

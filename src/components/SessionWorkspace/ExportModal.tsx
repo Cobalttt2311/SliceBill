@@ -142,7 +142,6 @@ export function ExportModal({ open, session, calculation, onClose }: ExportModal
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Modal Header */}
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <img src="/assets/photo.webp" alt="" className="h-9 w-9 object-contain" />
@@ -163,7 +162,6 @@ export function ExportModal({ open, session, calculation, onClose }: ExportModal
           </button>
         </div>
 
-        {/* Exportable Card Preview */}
         <div ref={cardRef} className="rounded-[28px] bg-[#F4F8FC] p-2">
           <div className="overflow-hidden rounded-3xl bg-white shadow-sm">
             <div className="bg-gradient-to-br from-[#5B9EE1] via-[#74B3F0] to-[#98CBF8] p-5 text-white">
@@ -265,7 +263,6 @@ export function ExportModal({ open, session, calculation, onClose }: ExportModal
           </div>
         </div>
 
-        {/* Action Buttons */}
         <div className="mt-4 grid grid-cols-3 gap-2">
           <button
             type="button"
